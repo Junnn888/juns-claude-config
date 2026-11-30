@@ -107,9 +107,12 @@ Report: the command, its last lines, and the files changed.
   time, because two in the same session share one browser and overwrite each
   other's page.
 - For UI, UX or layout work on a page in the browser, say so in the
-  `app-check` hand-over and name the page and the elements to measure. It then
-  checks the user's screen profiles: three and a docking check by default, all
-  nine when the hand-over asks for a full sweep.
+  `app-check` hand-over, name the page and the elements to measure, and name
+  the scope instead of screen sizes: phone when the work is on the phone view
+  only, desktop when it is on the desktop view only, and both when the page is
+  read on both or you are unsure. It then checks the screen profiles for that
+  scope. Name a size only to add it to the scope's set, and ask for a full
+  sweep when every desktop profile is needed.
 - The layout of a generated file such as a spreadsheet gets a test that reads
   the file, because column widths, merged cells, frozen panes and number
   formats are all stored in it. Send the file to `app-check` only for what the

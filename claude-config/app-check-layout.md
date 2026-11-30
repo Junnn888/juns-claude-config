@@ -22,11 +22,42 @@ whether scrollbars take up page width (Windows) or float over it (Mac).
 | Half-1440 | 1280 | 1323 | 1 | take space | window snapped to half a 1440p monitor |
 | Half-1080 | 960 | 945 | 1 | take space | window snapped to half a 1080p monitor |
 
-Run Win-125, Mac-13 and Ext-1440, plus the docking check below, unless the
-hand-over asks for a full sweep, which is all nine. Only Ext-1440's height was
-measured on a real screen; the other heights are screen height less an
-estimate for the browser's bars, so say so if a result turns on a few pixels
-of height.
+Only Ext-1440's height was measured on a real screen; the other heights are
+screen height less an estimate for the browser's bars, so say so if a result
+turns on a few pixels of height.
+
+## Phone profiles
+
+| Profile | Width | Height | Ratio | Scrollbars | Stands for |
+|---|---|---|---|---|---|
+| Phone-360 | 360 | 800 | 3 | hidden | Android phones, Galaxy S8 to S24 |
+| Phone-390 | 390 | 664 | 3 | hidden | iPhone 12, 13, 14 |
+| Phone-430 | 430 | 740 | 3 | hidden | iPhone 14 Pro Max, 15 Plus, 15 Pro Max |
+
+Phone-390 and Phone-430 heights are the page sizes in Playwright's device
+list. Phone-360's height is an estimate, so say so if a result turns on it.
+Phone profiles run with touch on.
+
+## Which profiles run
+
+The hand-over names a scope:
+
+| Scope | Profiles |
+|---|---|
+| desktop | Win-125, Mac-13 and Ext-1440, plus the docking check |
+| phone | Phone-360, Phone-390 and Phone-430 |
+| both | the desktop and phone sets together |
+
+A layout hand-over with no scope runs both. A full sweep puts all nine
+desktop profiles in place of the desktop set's three, with the docking check
+still run; the phone set stays as it is.
+
+Sizes a hand-over names are added to the scope's set and never replace it,
+even when the hand-over says "only" or limits you to its conditions: the
+scope's set is how a layout condition is checked, not an extra condition.
+
+Open the report with one line naming the scope and every profile and size
+you ran.
 
 ## Setting a profile
 
@@ -37,11 +68,12 @@ does survive between calls, so that settings never spread across sessions.
 Open no other session.
 
 ```js
-const setProfile = async (W, H, R, hideScrollbars) => {
+const setProfile = async (W, H, R, hideScrollbars, phone) => {
   await page.setViewportSize({ width: W, height: H });
   const cdp = (page.__appCheckCdp ??= await page.context().newCDPSession(page));
   await cdp.send('Emulation.clearDeviceMetricsOverride');
-  await cdp.send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: R, mobile: false });
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: R, mobile: phone });
+  await cdp.send('Emulation.setTouchEmulationEnabled', phone ? { enabled: true, maxTouchPoints: 5 } : { enabled: false });
   await cdp.send('Emulation.setScrollbarsHidden', { hidden: hideScrollbars });
 };
 const readBack = () => page.evaluate(() => {
@@ -53,6 +85,7 @@ const readBack = () => page.evaluate(() => {
   return {
     w: innerWidth, h: innerHeight, ratio: devicePixelRatio, scrollbar,
     usableWidth: document.documentElement.clientWidth,
+    coarse: matchMedia('(pointer: coarse)').matches,
     min1024: matchMedia('(min-width: 1024px)').matches,
     min1280: matchMedia('(min-width: 1280px)').matches,
     min1536: matchMedia('(min-width: 1536px)').matches,
@@ -60,21 +93,29 @@ const readBack = () => page.evaluate(() => {
 });
 ```
 
-`hideScrollbars` is `true` for the Mac profiles and `false` for the rest.
+`hideScrollbars` is `true` for the Mac and phone profiles and `false` for the
+rest. `phone` is `true` for the phone profiles and `false` for the rest, so a
+desktop profile after a phone one turns touch off again.
 
 - After `setProfile`, load or reload the page before measuring, because the
-  scrollbar setting applies to documents loaded after it. The docking check is
-  the one exception.
-- `readBack` must return the profile's width, height and ratio, with scrollbar
-  15 where they take space and 0 where hidden. If it does not, report that
-  profile as not run and give the numbers you got; a measurement at the wrong
-  size proves nothing.
+  scrollbar and touch settings apply to documents loaded after it. The docking
+  check is the one exception.
+- For a desktop profile, `readBack` must return the profile's width, height
+  and ratio, with scrollbar 15 where they take space and 0 where hidden, and
+  `coarse` false. If it does not, report that profile as not run and give the
+  numbers you got; a measurement at the wrong size proves nothing.
+- For a phone profile, `readBack` must return `usableWidth` equal to the
+  profile's width, ratio 3, scrollbar 0 and `coarse` true. Its `w` and `h` can
+  be larger when content is wider than the screen, because a phone browser
+  zooms out to fit it; that is a layout failure to report as sideways
+  overflow, not a profile that did not run.
 - A breakpoint counts the scrollbar, so it can match while the usable width is
   narrower: at Win-125 the 1536 breakpoint matches with 1521 pixels usable.
   That is the tightest case these profiles exist to catch, so measure against
   the usable width, not the page width.
 - A screenshot, and the `browser_resize` tool, drop the ratio to 1. Call
-  `setProfile` again after either before you measure anything else. Snapshot,
+  `setProfile` again after either before you measure anything else, and
+  reload the page as well at a phone profile. Snapshot,
   find, click, hover, key presses, console and network tools leave the profile
   alone.
 
