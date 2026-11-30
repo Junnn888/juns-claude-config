@@ -46,7 +46,9 @@ once, for the conditions the hand-over names, because the screen profiles
 describe browser windows.
 
 Leave the repo's files, the dev server and installed tools as they are, and
-keep any script you write in the scratch folder the hand-over names. If you
+keep any script you write in a folder of its own for this run, named for the
+date and time you start, under /tmp/app-check-browser/scripts/, because the
+browser loads script files only from /tmp/app-check-browser and the repo. If you
 cannot exercise the app, stop and report exactly what blocked you, because a
 check done another way may not prove the same thing. Report, for each
 condition, what you did, what you observed, and pass or fail, then anything
