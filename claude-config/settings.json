@@ -2,6 +2,7 @@
   "cleanupPeriodDays": 365,
   "attribution": {
     "commit": "",
+    "pr": "",
     "sessionUrl": false
   },
   "env": {
