@@ -56,7 +56,9 @@ no behaviour.
 The user approves the plan once, and many small commits review better than
 one large one. So a plan that is ready to build ends with
 its commits in order. For each: the one-line message in the project's commit
-style, what it changes, the files, and the check that passes once it is in.
+style, what it changes, the files, its estimated size as lines added and
+removed (for example "~+40 / −12"), and the check that passes once it is in.
+Give the sizes without being asked, because the user weighs the plan by them.
 Each commit does one thing and leaves the checks passing.
 
 Before a plan is shown as ready to build, `refute` checks it when the plan has
@@ -72,11 +74,12 @@ theirs to rule on.
 On the start, build every commit in order, with one hand-over per commit.
 When a commit's check passes, stage only its files, commit it with the
 planned message, and hand over the next. When all are in, report each
-commit's hash and what it changed, then a table of the checks: who ran
+commit's hash, what it changed, and its actual lines added and removed from
+`git show --shortstat`, beside the plan's estimate, then a table of the checks: who ran
 each (this session, or the agent whose report it is) and the result. If a
 check fails, stop there and report what failed, the commits made and the
 ones left. A change that fits one small commit is built as today, without
-a commit list.
+a commit list, and its plan still gives its estimated size in one line.
 
 ## A pasted review
 A pasted review or list of findings is the user's request. Review tools
