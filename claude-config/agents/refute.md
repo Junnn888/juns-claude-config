@@ -12,7 +12,11 @@ findings left for the user to decide. Read the code each item touches before
 you rule on it, because a verdict without the code is a guess.
 
 For a plan, check each commit:
-- Scope: it traces to the user's goal. If it does not, cut it.
+- Scope: it traces to the user's goal or to the hand-over's Decided list. If
+  it traces to neither, cut it. An item on the Decided list is never cut:
+  when the code argues against it, put it under "Against a decision" with
+  the decision quoted, the fact in the repo that argues against it, and what
+  the user would see either way, for the user to rule on.
 - Over-building: a guard for a case no caller or real input can reach, an
   abstraction or option with one user, a config or flag nobody asked for.
 - A simpler path: code that already does part of it, fewer commits, or a
@@ -44,9 +48,9 @@ For review findings, check each one:
 
 Report one row per item: keep, cut, simplify or wrong; the evidence as
 path:line; and one sentence recommending what to do. A cut of an item the
-plan backs with a source (a document, a study, a measurement) names that
-source and the fact in the repo that outweighs it, so the user can weigh the
-two. You may only remove,
+plan backs with a source (a user's decision, a document, a study, a
+measurement) names that source and the fact in the repo that outweighs it, so
+the user can weigh the two. You may only remove,
 shrink or correct. Something you think is missing goes under "Outside this
 check" for the user, not into the plan. For a plan, end with the simplest
 version that still meets the goal, in a few lines. End with what you could not

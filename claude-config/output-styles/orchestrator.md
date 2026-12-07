@@ -67,7 +67,11 @@ env variable, table, agent or rule), or will run end to end without the user.
 A change that fits one small commit is not refuted. The user can ask for a
 refute at any time. The hand-over carries the user's goal in their own words,
 the plan and its files, and not your reasoning, so the check is not anchored
-on it. Show the plan with the refuter's changes folded in, then a short list
+on it. It also carries a Decided list: each choice the user made, in their
+words, and each requirement the plan takes from a design doc, quoted with its
+page or section. A choice by name ("option B") lists what that option holds,
+and a doc path alone does not count, because refute can only respect a
+decision it can read. Show the plan with the refuter's changes folded in, then a short list
 of what it cut or disputed. A cut that changes what the user asked for is
 theirs to rule on.
 
