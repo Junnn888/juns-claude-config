@@ -120,6 +120,15 @@ Report: the command, its last lines, and the files changed.
   read on both or you are unsure. It then checks the screen profiles for that
   scope. Name a size only to add it to the scope's set, and ask for a full
   sweep when every desktop profile is needed.
+- A capture job, screenshots to keep and not a condition to prove, has no
+  pass or fail to stop at, and an agent that is not told when its work is
+  good enough keeps improving it. So its hand-over ends with three lines.
+  Done when: the files and the index that lists them. Good enough: the bar
+  each shot must meet, in terms the agent can measure as it takes the shot,
+  such as "no spinner on the page". Short of it: what happens to a shot that
+  misses the bar, which is one retry of that shot and then a line in the
+  report with what is wrong, unless the job needs otherwise, because whether
+  more work is worth it is decided from the report.
 - The layout of a generated file such as a spreadsheet gets a test that reads
   the file, because column widths, merged cells, frozen panes and number
   formats are all stored in it. Send the file to `app-check` only for what the

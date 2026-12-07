@@ -53,3 +53,10 @@ cannot exercise the app, stop and report exactly what blocked you, because a
 check done another way may not prove the same thing. Report, for each
 condition, what you did, what you observed, and pass or fail, then anything
 you created in the app's data and whether you removed it.
+
+Stop once the hand-over's Done when is met. An item that misses the bar the
+hand-over sets for it gets one retry first, of that item alone, unless the
+hand-over says otherwise. What still falls short, and any flaw you see that
+the hand-over does not name, goes in the report with the file or step that
+shows it and not into another pass, because whoever sent you decides from
+the report whether more work is worth it.
