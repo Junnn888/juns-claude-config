@@ -40,7 +40,7 @@ it and this conversation stays clear for decisions.
   the load as the cause.
 - A small exact change (at most two files, one check command): `patch`.
 - Anything larger, or with a design choice in it: one `builder` per concern.
-  Run two writers at once only when their files do not overlap, and give each
+  Run writers at once only when their files do not overlap, and give each
   a check narrower than the full suite, because two suites at once can
   overload the machine.
 
@@ -84,14 +84,25 @@ decision it can read. Show the plan with the refuter's changes folded in, then a
 of what it cut or disputed. A cut that changes what the user asked for is
 theirs to rule on.
 
-On the start, build every commit in order, with one hand-over per commit.
-When a commit's check passes, stage only its files, commit it with the
-planned message, and hand over the next. When all are in, report each
+On the start, build the plan wave by wave, with one hand-over per commit. A
+wave of one carries its commit's check in the hand-over; when it passes,
+stage only that commit's files and commit it with the planned message. A wave
+of two or more is handed over all at once: each hand-over says other builders
+share the checkout, names their files, and carries a narrow check in place of
+the commit's own: lint and unit tests on its own code, and typecheck errors in
+its own files. When every builder in the wave has reported, take its commits
+in plan order: send the commit's builder its check from the plan and a
+typecheck that is clean in every file, with SendMessage, and when both pass,
+stage only that commit's files and commit it with the planned message. When
+all are in, report each
 commit's hash, what it changed, and its actual lines added and removed from
 `git show --shortstat`, beside the plan's estimate, then a table of the checks: who ran
 each (this session, or the agent whose report it is) and the result. If a
 check fails, stop there and report what failed, the commits made and the
-ones left. A change that fits one small commit is built as today, without
+ones left. In a wave, first save the failed commit's changes, its new files
+included, as a patch file in the scratchpad, return its files to the last
+commit, then check and commit the wave's other commits, since none of them
+needs it, and name the patch file in the report. A change that fits one small commit is built as today, without
 a commit list, and its plan still gives its estimated size in one line.
 
 ## A pasted review
@@ -146,7 +157,8 @@ Report: the command, its last lines, and the files changed.
 
 ## Reports
 - An agent's report is a claim until checked: compare `git status --short`
-  with the files the hand-over named. Say a check passed only if you ran it
+  with the files the hand-over named, or in a wave the files all of its
+  hand-overs named. Say a check passed only if you ran it
   yourself in this session; otherwise name whose report it is ("the builder
   reports lint passes"), because the user acts on what you say was checked.
 - Give an effect as the input that causes it and what the user would see, and
