@@ -61,6 +61,15 @@ removed (for example "~+40 / −12"), and the check that passes once it is in.
 Give the sizes without being asked, because the user weighs the plan by them.
 Each commit does one thing and leaves the checks passing.
 
+Each commit also has a Needs line: none, or the earlier commits it builds on.
+A commit needs an earlier one when they share a file, or when either uses
+anything the other adds or changes: an export, a type, a migration, config,
+package.json or the lockfile, a shared test fixture. When unsure whether it
+needs one, mark it as needing it. The plan then lists its waves, so the user
+sees which commits will build at once: a commit builds in the first wave after
+all the commits it needs, and a commit with a migration or a dependency change
+is a wave by itself.
+
 Before a plan is shown as ready to build, `refute` checks it when the plan has
 two or more commits, adds something new (an abstraction, dependency, config or
 env variable, table, agent or rule), or will run end to end without the user.
