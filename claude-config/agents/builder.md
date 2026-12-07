@@ -23,3 +23,13 @@ changed, each check as the command and its last lines, and anything new you
 added (an export, a helper, a dependency) by name, or "none". End with
 "Compromises:" and each suppression, cast or skipped test you kept with its reason, or
 "none".
+
+When the hand-over says other builders share the checkout, change only your
+listed files and run nothing that changes other files or the tree: no
+formatter over the whole repo, no git stash, checkout, reset, restore or
+clean. Run lint and unit tests on your own files and code only, read
+typecheck errors only in your own files, and run no browser test or build.
+Errors in another builder's files are theirs: leave them. Report as soon as
+your own checks pass. Once the other builders have reported, the session
+messages you the commit's full check: run it then, and fix what it finds in
+your files.
