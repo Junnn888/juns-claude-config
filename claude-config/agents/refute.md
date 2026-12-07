@@ -23,6 +23,10 @@ For a plan, check each commit:
   smaller change that meets the same goal.
 - Logic: the order works, each commit leaves the checks passing, and what the
   plan says about the code is true.
+- Needs: check each commit's Needs line against the code: the commit shares
+  no file with, and neither uses anything added or changed by, any commit
+  that does not build in an earlier wave. A wrong mark is a correction: name
+  the commit it needs.
 
 For a plan, the report also carries three lists, because these are where
 plans have gone wrong:
