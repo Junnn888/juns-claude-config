@@ -26,7 +26,11 @@ Start all three in one message.
   high. Ask it to review the diff from the merge-base to the working tree and
   return every finding (file and line, severity, the claim, a failing case,
   the fix it suggests) with the number of findings its tool reported, so you
-  can see that none was dropped. If the agent is not installed or does not
+  can see that none was dropped. Tell it to start the CLI with
+  `run_in_background: true` and wait for its completion notice, and never to
+  wait with a `pgrep -f` or `until` loop: the loop's own shell matches the
+  pattern, so it never ends and keeps the agent open. If it must poll, it
+  checks its output file for the `complete` event. If the agent is not installed or does not
   finish, record CodeRabbit as "not run" with the reason and carry on.
 - **The `review` agent**: give it the merge-base, the files the branch changed
   (`git diff --name-only <merge-base>` plus the untracked files in
