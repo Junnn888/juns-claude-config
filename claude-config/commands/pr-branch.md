@@ -32,12 +32,18 @@ sentences, and describe behaviour, because the diff already lists the files.
 
 | Section | What goes in it |
 |---|---|
-| Summary | Three labelled lines. Problem: what is wrong or missing today, as a person using the product sees it, at most two sentences. Intent: what is true once this merges, one line. Solution: how the change gets there, at most two sentences. |
+| Summary | Three labelled lines. Problem: what is wrong or missing today, as a person using the product sees it, at most two sentences. Intent: what that person can see or do once the problem is solved, one line. Solution: how the code solves the problem, at most two sentences. |
 | Changes | Three to six bullets, one per behaviour, one sentence each. Visible changes first. Name a file or symbol only where the reader has to go there. |
 | Commits | One line per commit from the log, oldest first: the short hash and what that commit does, at most twelve words. |
 | Type of Change | The six checkboxes, with every type that applies ticked. |
 | Tests | At most four bullets saying what each group of tests pins down, or "No tests changed" with a short reason. |
 | Notes | At most three one-line bullets: known limits, trade-offs, follow-ups. "None" when there are none. |
+
+Intent and Solution are about the problem, not the pull request. The intent
+of the PR is always "get this merged", which tells the reader nothing, so
+neither line names the PR, a branch, a merge, a review, CI or a deploy.
+Intent is the goal of the solution, and Solution is what the code does to
+reach it.
 
 Keep the body to at most 200 words, not counting the checkboxes and the
 Commits list. The body ends at Notes and the title and body name no tool or
@@ -81,6 +87,45 @@ Match this example for length and plainness; the content comes from the branch.
 ## Notes
 
 - Exports over 10,000 rows are still built in memory.
+</example>
+
+### A branch that carries other pull requests
+
+A release or merge-up branch, such as `development` into `main`, carries pull
+requests that were already merged into it. Its log shows them as merge
+commits (`Merge pull request #n`) or as squashed commits ending in `(#n)`.
+For such a branch:
+
+1. Read each carried PR with `gh pr view <n> --json title,body`. Its own
+   Summary is the starting point; check it against the diff, because a PR
+   can change after its description was written.
+2. Group the PRs by intent: PRs that solve the same problem for the same
+   person are one intent, even when several PRs built it. Every carried PR
+   sits in exactly one block. A PR that no user of the product would notice,
+   such as docs, agent instructions, CI or tooling, still gets its block,
+   with its Problem and Intent written for the person it serves: a developer
+   or an agent working in the repo.
+3. Summary holds one block per intent, headed by its PR numbers, each with
+   its own Problem, Intent and Solution under the rules above. Moving the PRs
+   to the base branch is not an intent, and "merge development into main" is
+   not a solution: both describe the branch, and the reader needs the
+   problems.
+4. Commits lists one line per carried PR, oldest first: `#n` and what it
+   does, at most twelve words, in place of one line per commit.
+5. The body limit rises by 80 words for each intent after the first.
+
+<example>
+## Summary
+
+**#41, #43**
+**Problem:** On a phone, the calendar stopped at the month it opened in, so later bookings could not be reached.
+**Intent:** A phone user can scroll to any month and see its bookings.
+**Solution:** The calendar loads the next and previous months as the user scrolls, and the booking query takes a date range instead of one month.
+
+**#44**
+**Problem:** The server cached each customer's invoices under one shared key, so one customer could see another's invoices.
+**Intent:** Each customer sees only their own invoices.
+**Solution:** The cache key includes the customer's id, and entries under the old shared key are no longer read.
 </example>
 
 If the repo has its own template (`.github/pull_request_template.md`, or a
