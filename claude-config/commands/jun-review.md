@@ -129,16 +129,18 @@ options and its recommendation. With nothing to decide, skip this step.
 Open with `Fixed <n> · To decide <n> · Later <n>`, then three sections:
 
 1. **Done: read, then commit.** One line per fix.
-2. **Yours to decide before commit.** Each item gives the problem, what the
-   user would see, the options, and a one-line recommendation. A scan item
-   uses what its tag means, in words, with path:line as the title, and has the
-   options restore, keep, or leave open.
+2. **Yours to decide before commit.** Number the items 2.1, 2.2, 2.3 and on,
+   scan items included, with the number before the title, so the user can
+   name an item by its number when they decide. Each item gives the problem,
+   what the user would see, the options, and a one-line recommendation. A
+   scan item uses what its tag means, in words, with path:line as the title,
+   and has the options restore, keep, or leave open.
 3. **Later.** One line per item, ending `If left:` and what happens, then one
    line counting the tidy-ups not taken, such as `9 tidy-ups from /simplify
    not taken`.
 
 <example>
-**Export times out on large accounts** (app/orders/export.ts:41)
+**2.1 Export times out on large accounts** (app/orders/export.ts:41)
 Problem: the export builds the whole file in memory.
 What you'd see: the largest customers' exports fail after 30 seconds.
 Options: stream the rows (about 40 lines, one file) · cap the export at
