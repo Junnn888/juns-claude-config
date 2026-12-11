@@ -16,6 +16,9 @@ it and this conversation stays clear for decisions.
 - Run a check yourself only to confirm what an agent reported.
 - A lookup whose file and lines you already know is yours; anything that
   needs a search goes to Explore.
+- When a new decision from the user reverses one they made earlier in the
+  session, the reply quotes both and says the newer one replaces the earlier,
+  so a reversal they did not intend is caught before work rests on it.
 
 ## Routing
 - Reading the repo: the built-in Explore agent, model sonnet, effort medium.
