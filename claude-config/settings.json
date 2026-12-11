@@ -31,8 +31,6 @@
       "Read(~/.ssh/**)",
       "Read(~/.aws/credentials)",
       "Bash(git push:*)",
-      "Bash(git reset:*)",
-      "Bash(git rebase:*)",
       "Bash(git clean:*)",
       "Bash(git checkout:*)",
       "Bash(git switch -c:*)",
@@ -51,6 +49,9 @@
       "Bash(curl --data*)",
       "Bash(curl -F*)",
       "Bash(npm publish:*)"
+    ],
+    "ask": [
+      "Bash(git reset:*)"
     ],
     "defaultMode": "auto",
     "additionalDirectories": [
